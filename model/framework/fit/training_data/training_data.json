@@ -1,0 +1,53 @@
+{
+  "eos_id": "eos9taz",
+  "slug": "moler-enamine-fragments",
+  "task": "Sampling",
+  "subtask": "Generation",
+  "status": "pointers_only",
+  "caveat": "The fragments that guide the generation come from a commercial Enamine catalogue: check Enamine's terms before reuse. The MoLeR generator was trained on GuacaMol, recorded as a pointer.",
+  "licence_note": "The entries carry different licences: ChEMBL's CC BY-SA 3.0 for GuacaMol, Enamine's terms for the fragments. Licence values are copied from the October record and are under review.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "guacamol-v1-train",
+      "status": "pointer",
+      "dataset_role": "generative-training",
+      "dataset": "GuacaMol v1 training set (guacamol_v1_train.smiles), from ChEMBL 24",
+      "copied_from": "eos633t",
+      "n_compounds": 1273104,
+      "reason_code": "public_dataset",
+      "reason": "The model uses the MoLeR checkpoint released by Microsoft, trained on the GuacaMol training set, which comes from ChEMBL 24. The file is public, so it is linked.",
+      "dataset_url": "https://ndownloader.figshare.com/files/13612760",
+      "data_license": "CC-BY-SA-3.0",
+      "data_license_source": "https://chembl.gitbook.io/chembl-interface-documentation/about",
+      "data_license_basis": "database-terms",
+      "evidence": "The network file in model/checkpoints/MODEL_DIR is identical to the one of eos633t (git blob b80b8a25), so the facts are the same: the README of github.com/microsoft/molecule-generation gives one checkpoint, trained on data in GuacaMol format; the linked file has 1,273,104 lines (md5 05ad85d8), and the atom counts saved in the model match it.",
+      "confidence": "high",
+      "note": "Only the training file was used for training. The MoLeR preprocessing also reports 79,568 validation and 238,706 test molecules.",
+      "training_subset": "none",
+      "data_match": "none"
+    },
+    {
+      "name": "enamine-fragments",
+      "status": "pointer",
+      "dataset_role": "fragment-library",
+      "dataset": "Enamine fragments shipped as fragments_from_enamine.smi",
+      "n_compounds": 8500,
+      "label_type": "none",
+      "reason_code": "in_checkpoints",
+      "reason": "The list is part of the model, in model/checkpoints. At each run the model draws fragments from it at random and builds them onto the scaffold of the input molecule.",
+      "dataset_url": "https://github.com/ersilia-os/eos9taz/blob/36245874c50c4ce81a86947d892c44ff6760ab64/model/checkpoints/fragments_from_enamine.smi",
+      "data_license": "LicenseRef-Proprietary-Enamine",
+      "data_license_source": "https://enamine.net/compound-libraries/fragment-libraries",
+      "data_license_basis": "database-terms",
+      "evidence": "model/checkpoints/README.md (date and libraries); model/framework/code/main.py (BLOCKS_LIST, read_blocks, scaffold_based_sampling_unique); the file was counted: 8,500 different molecules, all readable by RDKit (md5 a420d603).",
+      "confidence": "high",
+      "note": "Downloaded on 1 November 2023 from five Enamine fragment libraries (3D-shape diverse, essential, high fidelity, natural product-like, single pharmacophore) and merged into one list, so the library of each fragment is not recorded. It is not the list of eos633t, which has the same file name and 254,517 building blocks.",
+      "training_subset": "none",
+      "data_match": "none"
+    }
+  ]
+}
